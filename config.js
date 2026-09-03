@@ -2,9 +2,7 @@ module.exports = {
     "configValidationError": true,
     "endpoint": "https://git.mishracloud.com/api/v1",
     "gitAuthor": "Renovate Bot <renovate-bot@mishracloud.com>",
-      "reviewers": [
-      "pranavmishra90"
-    ],
+    "reviewers": ["pranavmishra90"],
     "platform": "forgejo",
     "autodiscover": true,
     "autodiscoverFilter": ["FacsimiLab/*"],
@@ -14,5 +12,6 @@ module.exports = {
     "onboardingConfigFileName": ".renovaterc.json",
     "onboardingRebaseCheckbox": true,
     "token": process.env.RENOVATE_TOKEN,
+    "dependencyDashboard": true,
     "extends": [":semanticCommits"]
 };
