@@ -7,7 +7,7 @@ module.exports = {
     ],
     "platform": "forgejo",
     "autodiscover": true,
-    "autodiscoverFilter": ["MishraCloud/*"],
+    "autodiscoverFilter": ["FacsimiLab-Rush/*"],
     "optimizeForDisabled": true,
   
     "onboarding": true,
