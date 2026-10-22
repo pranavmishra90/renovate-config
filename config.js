@@ -2,7 +2,7 @@ module.exports = {
   configValidationError: true,
   endpoint: "https://git.mishracloud.com/api/v1",
   gitAuthor: "Renovate Bot <renovate-bot@mishracloud.com>",
-  reviewers: ["pranavmishra90"],
+  reviewers: ["pranavmishra90", "mira-mishracloud"],
   platform: "forgejo",
   autodiscover: true,
   optimizeForDisabled: true,
@@ -14,19 +14,19 @@ module.exports = {
   token: process.env.RENOVATE_TOKEN,
   dependencyDashboard: true,
 
-  ignoreTests: true,
+  ignoreTests: false,
   packageRules: [
     {
       description: "Automerge non-major updates",
       matchUpdateTypes: ["minor", "patch"],
       matchCurrentVersion: "!/^0/",
-      automerge: true,
+      automerge: false,
     },
     {
       description: "Automerge Docker updates",
       matchDatasources: ["docker"],
       matchUpdateTypes: ["pin", "minor", "patch"],
-      automerge: true
+      automerge: false
     },
     {
       description: "GitHub / Forgejo Actions updates",
