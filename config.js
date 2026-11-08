@@ -17,21 +17,27 @@ module.exports = {
   ignoreTests: false,
   packageRules: [
     {
-      description: "Automerge non-major updates",
+      description: "Non-major updates",
       matchUpdateTypes: ["minor", "patch"],
       matchCurrentVersion: "!/^0/",
       automerge: false,
     },
     {
-      description: "Automerge Docker updates",
+      description: "Docker updates",
       matchDatasources: ["docker"],
-      matchUpdateTypes: ["pin", "minor", "patch"],
+      matchUpdateTypes: ["minor", "patch"],
       automerge: false
+    },
+    {
+      description: "Automerge pinning digests",
+      matchDatasources: ["docker", "github-actions"],
+      matchUpdateTypes: ["pin"],
+      automerge: true
     },
     {
       description: "GitHub / Forgejo Actions updates",
       matchManagers: ["github-actions"],
-      matchUpdateTypes: ["pin", "minor", "patch"],
+      matchUpdateTypes: ["minor", "patch"],
       matchCurrentVersion: "!/^0/",
       automerge: false,
     },
