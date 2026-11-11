@@ -46,7 +46,12 @@ module.exports = {
   // ==========================================
   // Remaining packageRules and extends
   // ==========================================
-    packageRules: [
+
+  lockFileMaintenance: {
+    enabled: true,
+  },
+
+  packageRules: [
     // 1. Automatically pin digests; automerge the pinning PR
     {
       groupName: "Pin dependency digests",
@@ -138,6 +143,5 @@ module.exports = {
     ":pinDevDependencies",
     "abandonments:recommended",
     "security:minimumReleaseAgeNpm",
-    ":maintainLockFilesWeekly",
   ],
 };
