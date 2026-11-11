@@ -22,9 +22,7 @@ module.exports = {
     "DrPranavMishra",
   ],
 
-  autodiscoverFilter: [
-    "!External/*",
-  ],
+  autodiscoverFilter: ["!External/*"],
 
   optimizeForDisabled: true,
 
@@ -41,10 +39,7 @@ module.exports = {
   // PR Configuration
   // ==========================================
 
-  reviewers: [
-    "pranavmishra90",
-    "mira-mishracloud",
-  ],
+  reviewers: ["pranavmishra90", "mira-mishracloud"],
 
   dependencyDashboard: true,
 
@@ -52,30 +47,68 @@ module.exports = {
   // Remaining packageRules and extends
   // ==========================================
   packageRules: [
+    // 1. Automatically pin digests; automerge the pinning PR
     {
-      description: "Non-major updates",
-      matchUpdateTypes: ["minor", "patch"],
-      matchCurrentVersion: "!/^0/",
-      automerge: false,
+      groupName: "Pin dependency digests",
+      description: "Automerge digest pinning",
+      matchUpdateTypes: ["pinDigest"],
+      automerge: true,
     },
+
+    // 2. Automerge digest updates for Docker images only
     {
-      description: "Docker updates",
+      groupName: "Docker digest updates",
+      description: "Automerge Docker digest updates",
       matchDatasources: ["docker"],
-      matchUpdateTypes: ["minor", "patch"],
-      automerge: false
+      matchUpdateTypes: ["digest"],
+      automerge: true,
     },
+
+    // 3. All ordinary version updates require review
     {
-      description: "Automerge pinning digests",
-      matchDatasources: ["docker", "github-actions"],
-      matchUpdateTypes: ["pin"],
-      automerge: true
-    },
-    {
-      description: "GitHub / Forgejo Actions updates",
-      matchManagers: ["github-actions"],
-      matchUpdateTypes: ["minor", "patch"],
-      matchCurrentVersion: "!/^0/",
+      description:
+        "Major, minor, patch, and replacement updates require review",
+      matchUpdateTypes: ["major", "minor", "patch", "replacement"],
       automerge: false,
+    },
+
+    // 4. Only bump updates originating from pyproject.toml
+    {
+      groupName: "Python dependency bumps",
+      description: "Python dependency bumps require review",
+      matchUpdateTypes: ["bump"],
+      matchFileNames: ["**/pyproject.toml"],
+      automerge: false,
+    },
+
+    // 5. Automerge maintenance for the selected lockfiles only
+    {
+      description: "Automerge selected lockfile maintenance",
+      matchUpdateTypes: ["lockFileMaintenance"],
+      matchFileNames: ["**/uv.lock", "**/package-lock.json"],
+      automerge: true,
+      groupName: "Lockfile maintenance",
+    },
+
+    // 6. Group major updates together
+    {
+      groupName: "Major dependency updates",
+      description: "Group major updates",
+      matchUpdateTypes: ["major"],
+    },
+
+    // 7. Group minor and patch updates together
+    {
+      groupName: "Minor and patch dependency updates",
+      description: "Group minor and patch updates",
+      matchUpdateTypes: ["minor", "patch"],
+    },
+
+    // 8. Group replacement updates together
+    {
+      groupName: "Dependency replacements",
+      description: "Group replacement updates",
+      matchUpdateTypes: ["replacement"],
     },
   ],
 
