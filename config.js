@@ -1,21 +1,56 @@
 module.exports = {
   configValidationError: true,
+  // ==========================================
+  // Forgejo / Authentication
+  // ==========================================
+
   endpoint: "https://git.mishracloud.com/api/v1",
-  gitAuthor: "Renovate Bot <renovate-bot@mishracloud.com>",
-  reviewers: ["pranavmishra90", "mira-mishracloud"],
   platform: "forgejo",
+  token: process.env.RENOVATE_TOKEN,
+  gitAuthor: "Renovate Bot <renovate-bot@mishracloud.com>",
+
+  // ==========================================
+  // Repository Discovery
+  // ==========================================
+
   autodiscover: true,
-  autodiscoverNamespaces: ["mishracloud"],
+
+  autodiscoverNamespaces: [
+    "mishracloud",
+    "pranavmishra90",
+    "facsimilab",
+    "DrPranavMishra",
+  ],
+
+  autodiscoverFilter: [
+    "!External/*",
+  ],
+
   optimizeForDisabled: true,
+
+  // ==========================================
+  // Onboarding
+  // ==========================================
 
   onboarding: true,
   onboardingAutoCloseAge: 100,
   onboardingConfigFileName: ".renovaterc.json",
   onboardingRebaseCheckbox: true,
-  token: process.env.RENOVATE_TOKEN,
+
+  // ==========================================
+  // PR Configuration
+  // ==========================================
+
+  reviewers: [
+    "pranavmishra90",
+    "mira-mishracloud",
+  ],
+
   dependencyDashboard: true,
 
-  ignoreTests: false,
+  // ==========================================
+  // Remaining packageRules and extends
+  // ==========================================
   packageRules: [
     {
       description: "Non-major updates",
