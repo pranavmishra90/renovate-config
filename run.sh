@@ -1,7 +1,6 @@
 #!/bin/bash
 
-source .env 
-
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
 export RENOVATE_CONFIG_FILE=${RENOVATE_CONFIG_FILE:-./config.js}
 export GH_TOKEN_READ_ONLY=${GH_TOKEN_READ_ONLY}
