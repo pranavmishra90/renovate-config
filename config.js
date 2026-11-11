@@ -5,6 +5,7 @@ module.exports = {
   reviewers: ["pranavmishra90", "mira-mishracloud"],
   platform: "forgejo",
   autodiscover: true,
+  autodiscoverNamespaces: ["mishracloud"],
   optimizeForDisabled: true,
 
   onboarding: true,
