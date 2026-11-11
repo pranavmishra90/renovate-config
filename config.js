@@ -46,7 +46,7 @@ module.exports = {
   // ==========================================
   // Remaining packageRules and extends
   // ==========================================
-  packageRules: [
+    packageRules: [
     // 1. Automatically pin digests; automerge the pinning PR
     {
       groupName: "Pin dependency digests",
@@ -64,15 +64,31 @@ module.exports = {
       automerge: true,
     },
 
-    // 3. All ordinary version updates require review
+    // 3. Major updates: separate PR group, manual merge
     {
-      description:
-        "Major, minor, patch, and replacement updates require review",
-      matchUpdateTypes: ["major", "minor", "patch", "replacement"],
+      groupName: "Major dependency updates",
+      description: "Group major updates",
+      matchUpdateTypes: ["major"],
       automerge: false,
     },
 
-    // 4. Only bump updates originating from pyproject.toml
+    // 4. Minor and patch updates: combined PR group, manual merge
+    {
+      groupName: "Minor and patch dependency updates",
+      description: "Group minor and patch updates",
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: false,
+    },
+
+    // 5. Replacements: separate PR group, manual merge
+    {
+      groupName: "Dependency replacements",
+      description: "Group replacement updates",
+      matchUpdateTypes: ["replacement"],
+      automerge: false,
+    },
+
+    // 6. Python dependency bumps from pyproject.toml, manual merge
     {
       groupName: "Python dependency bumps",
       description: "Python dependency bumps require review",
@@ -81,34 +97,13 @@ module.exports = {
       automerge: false,
     },
 
-    // 5. Automerge maintenance for the selected lockfiles only
+    // 7. Automerge maintenance for selected lockfiles
     {
+      groupName: "Lockfile maintenance",
       description: "Automerge selected lockfile maintenance",
       matchUpdateTypes: ["lockFileMaintenance"],
       matchFileNames: ["**/uv.lock", "**/package-lock.json"],
       automerge: true,
-      groupName: "Lockfile maintenance",
-    },
-
-    // 6. Group major updates together
-    {
-      groupName: "Major dependency updates",
-      description: "Group major updates",
-      matchUpdateTypes: ["major"],
-    },
-
-    // 7. Group minor and patch updates together
-    {
-      groupName: "Minor and patch dependency updates",
-      description: "Group minor and patch updates",
-      matchUpdateTypes: ["minor", "patch"],
-    },
-
-    // 8. Group replacement updates together
-    {
-      groupName: "Dependency replacements",
-      description: "Group replacement updates",
-      matchUpdateTypes: ["replacement"],
     },
   ],
 
