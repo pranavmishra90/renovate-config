@@ -16,13 +16,16 @@ module.exports = {
   autodiscover: true,
 
   autodiscoverNamespaces: [
-    "mishracloud",
     "pranavmishra90",
-    "facsimilab",
-    "DrPranavMishra",
+    "MishraCloud",
+    "MishraLab",
+    "Facsimilab",
+    "Dr.PranavMishra",
+    "FacsimiLab-Rush",
+    "External"
   ],
 
-  autodiscoverFilter: ["!External/*"],
+  autodiscoverFilter: ["!starred/*"],
 
   optimizeForDisabled: true,
 
