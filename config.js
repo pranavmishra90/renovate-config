@@ -8,7 +8,7 @@ module.exports = {
   optimizeForDisabled: true,
 
   onboarding: true,
-  onboardingAutoCloseAge: 100,
+  onboardingAutoCloseAge: 30,
   onboardingConfigFileName: ".renovaterc.json",
   onboardingRebaseCheckbox: true,
   token: process.env.RENOVATE_TOKEN,
