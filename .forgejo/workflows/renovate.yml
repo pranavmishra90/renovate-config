@@ -8,6 +8,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: renovate
+  cancel-in-progress: true
+
 jobs:
   renovate:
     runs-on: ubuntu-latest
@@ -23,3 +27,4 @@ jobs:
           LOG_LEVEL: "info"
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
+      

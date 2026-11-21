@@ -1,13 +1,25 @@
 name: "DEBUG Renovate"
 
 on:
-  workflow_call:
+  workflow_run:
+    workflows: ["renovate"]
+    types:
+      - completed
   workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
 
 jobs:
   renovate:
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     container: ghcr.io/renovatebot/renovate:44.257.5
+    
     steps:
       - uses: actions/checkout@v7
       - run: |
