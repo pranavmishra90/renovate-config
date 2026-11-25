@@ -27,9 +27,21 @@ jobs:
     runs-on: ubuntu-latest
     needs: validate-configuration
     steps:
-      - name: Test API with RENOVATE_TOKEN
+      - name: Test Forgejo API with RENOVATE_TOKEN
         run: |
           curl -I 'GET' \
           'https://git.mishracloud.com/api/v1/repos/MishraCloud/renovate-config/actions/runs?page=1' \
           -H 'accept: application/json' \
           -H 'Authorization: token ${{ secrets.RENOVATE_TOKEN }}'
+
+  test-github-api:
+    runs-on: ubuntu-latest
+    needs: validate-configuration
+    steps:
+      - name: Test GitHub API with GH_TOKEN_READ_ONLY
+        run: |
+          curl -L \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${{ secrets.GH_TOKEN_READ_ONLY }}" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              https://api.github.com/repos/pranavmishra90/renovate-config/tags
