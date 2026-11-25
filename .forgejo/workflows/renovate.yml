@@ -32,11 +32,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Configure Git
-        run: |
-          git config user.name "Renovate [Bot]"
-          git config user.email "renovate-bot@noreply.mishracloud.com"
-
       - name: Run Renovate
         run: renovate
         env:
@@ -47,4 +42,6 @@ jobs:
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
           RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
+          RENOVATE_GIT_AUTHOR: "Renovate [Bot] <renovate-bot@noreply.mishracloud.com>"
+          RENOVATE_GIT_PRIVATE_KEY: ${{ secrets.RENOVATE_SSH_PRIVATE_KEY }}
 

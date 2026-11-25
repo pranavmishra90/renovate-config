@@ -55,6 +55,7 @@ module.exports = {
     {
       "groupName": "Pin dependency digests",
       "description": "Automerge digest pinning",
+      "groupSlug": "all-pin-digest",
       "matchUpdateTypes": ["pinDigest"],
       "automerge": true
     },
@@ -63,7 +64,11 @@ module.exports = {
     {
       "groupName": "Docker digest updates",
       "description": "Automerge Docker digest updates",
+      "groupSlug": "all-docker-digest",
       "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "*"
+      ],
       "matchUpdateTypes": ["digest"],
       "automerge": true
     },
