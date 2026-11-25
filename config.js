@@ -4,18 +4,25 @@ module.exports = {
   // Forgejo / Authentication
   // ==========================================
 
-  endpoint: "https://git.mishracloud.com/api/v1",
-  platform: "forgejo",
+  "endpoint": "https://git.mishracloud.com/api/v1",
+  "platform": "forgejo",
   // token: process.env.RENOVATE_TOKEN,
-  gitAuthor: "Renovate Bot <renovate-bot@mishracloud.com>",
+  "gitAuthor": "Renovate Bot <renovate-bot@mishracloud.com>",
+
+  // ==========================================
+  // Renovate Configuration
+  // ==========================================
+  "timezone": "America/Chicago",
+
+  "inheritConfig": true,
 
   // ==========================================
   // Repository Discovery
   // ==========================================
 
-  autodiscover: true,
+  "autodiscover": true,
 
-  autodiscoverNamespaces: [
+  "autodiscoverNamespaces": [
     "MishraCloud",
     "MishraLab",
     "Facsimilab",
@@ -24,97 +31,107 @@ module.exports = {
     "External"
   ],
 
-  autodiscoverFilter: ["!starred/*"],
+  "autodiscoverFilter": ["!starred/*", "!*archived*"],
 
-  optimizeForDisabled: true,
+  "optimizeForDisabled": true,
+
+
 
   // ==========================================
   // Onboarding
   // ==========================================
 
-  onboarding: true,
-  onboardingAutoCloseAge: 100,
-  onboardingConfigFileName: ".renovaterc.json",
-  onboardingRebaseCheckbox: true,
+  "onboarding": true,
+  "onboardingAutoCloseAge": 100,
+  "onboardingConfigFileName": ".renovaterc.json",
+  "onboardingRebaseCheckbox": true,
 
   // ==========================================
   // PR Configuration
   // ==========================================
+  "assignees": ["pranavmishra90"],
+  "reviewers": ["pranavmishra90", "mira-mishracloud"],
 
-  reviewers: ["pranavmishra90", "mira-mishracloud"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
 
-  dependencyDashboard: true,
+  "rebaseWhen": "conflicted",
+  "dockerfile": {
+    "semanticCommitType": "build"
+  },
 
   // ==========================================
   // Remaining packageRules and extends
   // ==========================================
 
-  lockFileMaintenance: {
-    enabled: true,
+  "lockFileMaintenance": {
+    "enabled": true
   },
 
-  packageRules: [
+  "packageRules": [
     // 1. Automatically pin digests; automerge the pinning PR
     {
-      groupName: "Pin dependency digests",
-      description: "Automerge digest pinning",
-      matchUpdateTypes: ["pinDigest"],
-      automerge: true,
+      "groupName": "Pin dependency digests",
+      "description": "Automerge digest pinning",
+      "matchUpdateTypes": ["pinDigest"],
+      "automerge": true
     },
 
     // 2. Automerge digest updates for Docker images only
     {
-      groupName: "Docker digest updates",
-      description: "Automerge Docker digest updates",
-      matchDatasources: ["docker"],
-      matchUpdateTypes: ["digest"],
-      automerge: true,
+      "groupName": "Docker digest updates",
+      "description": "Automerge Docker digest updates",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "automerge": true
     },
 
     // 3. Major updates: separate PR group, manual merge
     {
-      groupName: "Major dependency updates",
-      description: "Group major updates",
-      matchUpdateTypes: ["major"],
-      automerge: false,
+      "description": "Major updates",
+      "matchUpdateTypes": ["major"],
+      "commitMessagePrefix": "feat(deps)!:",
+      "addLabels": ["breaking"],
+      "automerge": false
     },
 
     // 4. Minor and patch updates: combined PR group, manual merge
     {
-      groupName: "Minor and patch dependency updates",
-      description: "Group minor and patch updates",
-      matchUpdateTypes: ["minor", "patch"],
-      automerge: false,
+      "groupName": "Minor and patch dependency updates",
+      "description": "Group minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": false
     },
 
     // 5. Replacements: separate PR group, manual merge
     {
-      groupName: "Dependency replacements",
-      description: "Group replacement updates",
-      matchUpdateTypes: ["replacement"],
-      automerge: false,
+      "groupName": "Dependency replacements",
+      "description": "Group replacement updates",
+      "matchUpdateTypes": ["replacement"],
+      "automerge": false
     },
 
     // 6. Python dependency bumps from pyproject.toml, manual merge
     {
-      groupName: "Python dependency bumps",
-      description: "Python dependency bumps require review",
-      matchUpdateTypes: ["bump"],
-      matchFileNames: ["**/pyproject.toml"],
-      automerge: false,
+      "groupName": "Python dependency bumps",
+      "description": "Python dependency bumps require review",
+      "matchUpdateTypes": ["bump"],
+      "matchFileNames": ["**/pyproject.toml"],
+      "automerge": false
     },
 
     // 7. Automerge maintenance for selected lockfiles
     {
-      groupName: "Lockfile maintenance",
-      description: "Automerge selected lockfile maintenance",
-      matchUpdateTypes: ["lockFileMaintenance"],
-      matchFileNames: ["**/uv.lock", "**/package-lock.json"],
-      automerge: true,
-    },
+      "groupName": "Lockfile maintenance",
+      "description": "Automerge selected lockfile maintenance",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "matchFileNames": ["**/uv.lock", "**/package-lock.json"],
+      "automerge": true
+    }
   ],
 
-  extends: [
+  "extends": [
     ":semanticCommits",
     ":semanticCommitTypeAll(ci)",
 
@@ -144,6 +161,6 @@ module.exports = {
     ":configMigration",
     ":pinDevDependencies",
     "abandonments:recommended",
-    "security:minimumReleaseAgeNpm",
-  ],
+    "security:minimumReleaseAgeNpm"
+  ]
 };
