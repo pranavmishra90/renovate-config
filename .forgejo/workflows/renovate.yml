@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Test API with RENOVATE_TOKEN
-        if: ${{ FORGEJO_ACTIONS == 'true' }}
         run: |
           curl -X 'GET' \
           'https://git.mishracloud.com/api/v1/repos/MishraCloud/renovate-config/actions/runs?page=1' \
