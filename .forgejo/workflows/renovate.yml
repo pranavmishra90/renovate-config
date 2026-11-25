@@ -53,4 +53,4 @@ jobs:
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
           RENOVATE_PLATFORM: forgejo
-          RENOVATE_AUTODISCOVER_NAMESPACES: $${{ github.repository_owner}}
+          RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
