@@ -16,7 +16,6 @@ module.exports = {
   autodiscover: true,
 
   autodiscoverNamespaces: [
-    "pranavmishra90",
     "MishraCloud",
     "MishraLab",
     "Facsimilab",
