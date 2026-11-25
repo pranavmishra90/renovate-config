@@ -1,5 +1,8 @@
 repos:
-  - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.263.1
+  - repo: local
     hooks:
       - id: renovate-config-validator
+        name: Validate Renovate Configuration
+        entry: ./ci/npx-validate.sh
+        language: system
+        files: ^(.*/)?(config\.json|.*\.json)$
