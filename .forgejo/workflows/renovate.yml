@@ -34,15 +34,17 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.name "Renovate Bot"
-          git config user.email "renovate-bot@mishracloud.com"
+          git config user.name "Renovate [Bot]"
+          git config user.email "renovate-bot@noreply.mishracloud.com"
 
       - name: Run Renovate
         run: renovate
         env:
+          RENOVATE_PLATFORM: forgejo
+          RENOVATE_ENDPOINT: "https://git.mishracloud.com/api/v1"
           RENOVATE_CONFIG_FILE: "./config.js"
           LOG_LEVEL: "info"
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
-          RENOVATE_PLATFORM: forgejo
           RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
+

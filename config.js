@@ -1,15 +1,6 @@
 module.exports = {
   configValidationError: true,
   // ==========================================
-  // Forgejo / Authentication
-  // ==========================================
-
-  "endpoint": "https://git.mishracloud.com/api/v1",
-  "platform": "forgejo",
-  // token: process.env.RENOVATE_TOKEN,
-  "gitAuthor": "Renovate Bot <renovate-bot@mishracloud.com>",
-
-  // ==========================================
   // Renovate Configuration
   // ==========================================
   "timezone": "America/Chicago",
@@ -26,8 +17,6 @@ module.exports = {
   "autodiscoverFilter": ["!starred/*", "!*archived*"],
 
   "optimizeForDisabled": true,
-
-
 
   // ==========================================
   // Onboarding
