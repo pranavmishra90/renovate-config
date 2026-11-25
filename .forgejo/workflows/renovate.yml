@@ -9,6 +9,10 @@ on:
       - feat/config
   workflow_dispatch:
 
+concurrency:
+  group: renovate
+  cancel-in-progress: true
+
 jobs:
   test-api:
     runs-on: ubuntu-latest

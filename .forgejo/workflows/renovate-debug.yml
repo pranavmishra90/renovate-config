@@ -1,0 +1,33 @@
+name: "DEBUG Renovate"
+
+on:
+  workflow_run:
+    workflows: ["renovate"]
+    types:
+      - completed
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+
+jobs:
+  renovate:
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    container: ghcr.io/renovatebot/renovate:44.257.5
+    
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config user.name "Renovate Bot"
+          git config user.email "renovate-bot@mishracloud.com"
+      - run: renovate
+        env:
+          RENOVATE_CONFIG_FILE: "./config.js"
+          LOG_LEVEL: "debug"
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
