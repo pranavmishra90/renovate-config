@@ -30,7 +30,7 @@ jobs:
       - name: Test Forgejo API with RENOVATE_TOKEN
         run: |
           curl -I 'GET' \
-          'https://git.mishracloud.com/api/v1/repos/MishraCloud/renovate-config/actions/runs?page=1' \
+          'https://git.mishracloud.com/api/v1/repos/${{ github.repository_owner}}/renovate-config/actions/runs?page=1' \
           -H 'accept: application/json' \
           -H 'Authorization: token ${{ secrets.RENOVATE_TOKEN }}'
 
