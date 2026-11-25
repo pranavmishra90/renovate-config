@@ -6,6 +6,9 @@ on:
       - main
       - feat/*
       - ci/*
+    paths:
+      - "config.js"
+      - "default.json"
   pull_request:
     branches:
       - main
