@@ -3,13 +3,16 @@ name: Validate Renovate Configuration
 on:
   push:
     branches:
-      - main
       - "ci/*"
   pull_request:
     branches:
       - main
   workflow_call:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
 

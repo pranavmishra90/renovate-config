@@ -6,11 +6,10 @@ on:
   push:
     branches:
       - main
-      - feat/config
   workflow_dispatch:
 
 concurrency:
-  group: renovate
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
