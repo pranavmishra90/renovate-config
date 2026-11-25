@@ -6,7 +6,7 @@ module.exports = {
 
   endpoint: "https://git.mishracloud.com/api/v1",
   platform: "forgejo",
-  token: process.env.RENOVATE_TOKEN,
+  // token: process.env.RENOVATE_TOKEN,
   gitAuthor: "Renovate Bot <renovate-bot@mishracloud.com>",
 
   // ==========================================
