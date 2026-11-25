@@ -21,15 +21,7 @@ module.exports = {
   // ==========================================
 
   "autodiscover": true,
-
-  "autodiscoverNamespaces": [
-    "MishraCloud",
-    "MishraLab",
-    "Facsimilab",
-    "Dr.PranavMishra",
-    "FacsimiLab-Rush",
-    "External"
-  ],
+  "autodiscoverRepoSort": "updated",
 
   "autodiscoverFilter": ["!starred/*", "!*archived*"],
 
