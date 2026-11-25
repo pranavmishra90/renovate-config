@@ -2,10 +2,14 @@ name: renovate
 
 on:
   schedule:
-    - cron: "@daily"
+    - cron: "45 0-23/4 * * *"
   push:
     branches:
       - main
+    filepaths:
+      - "config.js"
+      - "default.json"
+
   workflow_dispatch:
 
 concurrency:
