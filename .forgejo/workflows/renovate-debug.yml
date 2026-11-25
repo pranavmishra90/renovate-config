@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: renovate
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
       github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     container: ghcr.io/renovatebot/renovate:44.257.5
-    
+
     steps:
       - uses: actions/checkout@v7
       - run: |
