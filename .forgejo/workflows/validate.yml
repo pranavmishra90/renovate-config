@@ -1,12 +1,6 @@
 name: Validate Renovate Configuration
 
 on:
-  push:
-    branches:
-      - "ci/*"
-  pull_request:
-    branches:
-      - main
   workflow_call:
   workflow_dispatch:
 
@@ -16,7 +10,7 @@ concurrency:
 
 jobs:
 
-  validate-configuration:
+  validate:
     runs-on: ubuntu-latest
     container: ghcr.io/renovatebot/renovate:44.263.1
     steps:

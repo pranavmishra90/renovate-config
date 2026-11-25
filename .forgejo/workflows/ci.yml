@@ -6,6 +6,9 @@ on:
       - main
       - feat/*
       - ci/*
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
