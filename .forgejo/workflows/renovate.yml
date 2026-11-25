@@ -9,15 +9,32 @@ on:
   workflow_dispatch:
 
 jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test API with RENOVATE_TOKEN
+        if: ${{ FORGEJO_ACTIONS == 'true' }}
+        run: |
+          curl -X 'GET' \
+          'https://git.mishracloud.com/api/v1/repos/MishraCloud/renovate-config/actions/runs?page=1' \
+          -H 'accept: application/json' \
+          -H 'Authorization: token ${{ secrets.RENOVATE_TOKEN }}'
+
   renovate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:44.60.1
+    needs: test-api
+    container: ghcr.io/renovatebot/renovate:44.263.1
     steps:
-      - uses: actions/checkout@v7
-      - run: |
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure Git
+        run: |
           git config user.name "Renovate Bot"
           git config user.email "renovate-bot@mishracloud.com"
-      - run: renovate
+
+      - name: Run Renovate
+        run: renovate
         env:
           RENOVATE_CONFIG_FILE: "./config.js"
           LOG_LEVEL: "info"
