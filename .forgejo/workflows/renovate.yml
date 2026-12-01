@@ -11,7 +11,7 @@ on:
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate@1ffc71775d95bd2233bf5a867744c5a92d845b5928dee93f5bb22ced956e4e38 #44.176.2
+    container: ghcr.io/renovatebot/renovate@sha256:961cf7707de6b1babbc3af40e0af3f807d4f46088a649e20e1147aa8b55a338c #44.176.2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
       - run: |
