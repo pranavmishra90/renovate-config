@@ -38,7 +38,7 @@ jobs:
           RENOVATE_PLATFORM: forgejo
           RENOVATE_ENDPOINT: "https://git.mishracloud.com/api/v1"
           RENOVATE_CONFIG_FILE: "./config.js"
-          LOG_LEVEL: "debug"
+          LOG_LEVEL: "info"
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
           RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
