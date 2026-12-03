@@ -12,10 +12,10 @@ jobs:
 
   validate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:44.263.1
+    container: ghcr.io/renovatebot/renovate:44.263.1@sha256:0efa7b743c52015c08a5bd2bb98fbc16f735a4e684a45526c622eddce00be909
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Validate Renovate Configuration
         run: renovate-config-validator --strict
