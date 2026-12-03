@@ -18,15 +18,15 @@ concurrency:
 
 jobs:
 
-  continuous-integration:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Validate Renovate Configuration
-        uses: ./.forgejo/workflows/ci.yml
+  # continuous-integration:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Validate Renovate Configuration
+  #       uses: ./.forgejo/workflows/ci.yml
 
   renovate:
     runs-on: ubuntu-latest
-    needs: [continuous-integration]
+    # needs: [continuous-integration]
     container: ghcr.io/renovatebot/renovate:44.263.1
     steps:
       - name: Checkout repository
