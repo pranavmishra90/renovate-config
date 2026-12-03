@@ -31,7 +31,10 @@ module.exports = {
   // PR Configuration
   // ==========================================
   "assignees": ["pranavmishra90"],
-  "reviewers": ["pranavmishra90", "mira-mishracloud"],
+  "reviewers": [
+      "pranavmishra90", 
+      // "mira-mishracloud"
+      ],
 
   "dependencyDashboard": {
     "enabled": true
