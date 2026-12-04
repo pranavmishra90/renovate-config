@@ -12,7 +12,7 @@ jobs:
 
   validate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:45.12.1@sha256:2b85a6298319d2e1261293e00cec9009cbf47915f69828219e7c87c1b861f8ce
+    container: ghcr.io/renovatebot/renovate:45.15.1@sha256:0d37a781904ab1b7823111381afae912a12b669ea88ef7f63cd52fceb032158e
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
