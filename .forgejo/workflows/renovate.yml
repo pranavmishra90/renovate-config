@@ -32,6 +32,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Git Configuration
+        run: |
+          echo "Configuring Git user and signing settings..."
+          echo $(whoami)
+          echo "Git config:"
+          cat  .git/config
+
+          echo "Configuring Git user and signing settings..."
+
+          git config user.email "renovate-bot@noreply.mishracloud.com"
+          git config user.name "Renovate [Bot]"
+          git config user.signingkey "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJQjCO1xIXvE7i/QN5qcpvgRtPLZ+09IvKAsDHkDaKj0 renovate-bot@noreply.mishracloud.com"
+          git config commit.gpgsign true
+          git config gpg.program /bin/gpg
+          git config gpg.format ssh
+          git config tag.gpgsign true
+          git config merge.verifySignatures false
+
       - name: Run Renovate
         run: renovate
         env:
