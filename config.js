@@ -6,6 +6,7 @@ module.exports = {
   "timezone": "America/Chicago",
 
   "inheritConfig": true,
+  "repositoryCache": "enabled",
 
   // ==========================================
   // Repository Discovery
