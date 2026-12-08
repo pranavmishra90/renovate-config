@@ -53,7 +53,7 @@ jobs:
           git config merge.verifySignatures false
 
       - name: Restore Renovate cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: /tmp/actcache/renovate-cache
           key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
@@ -76,7 +76,7 @@ jobs:
 
       - name: Save Renovate cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: /tmp/actcache/renovate-cache
           key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
