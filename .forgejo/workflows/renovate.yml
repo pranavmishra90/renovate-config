@@ -2,7 +2,7 @@ name: renovate
 
 on:
   schedule:
-    - cron: "45 0-23/4 * * *"
+    - cron: "45 0-23/6 * * *"
   push:
     branches:
       - main
