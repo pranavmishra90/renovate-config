@@ -27,7 +27,7 @@ jobs:
   renovate:
     runs-on: ubuntu-latest
     # needs: [continuous-integration]
-    container: ghcr.io/renovatebot/renovate:45.30.2@sha256:7215aa08c5882b90594b9925917f2e602139596b09c519674b35b3fd7749a1e7
+    container: ghcr.io/renovatebot/renovate:45.32.4@sha256:0b350dc8bb728f27359c99cc414e8b44e3b99283afbd707596a3c4b011fd6722
     env:
       RENOVATE_CACHE_DIR: /tmp/actcache/renovate-cache
     steps:
