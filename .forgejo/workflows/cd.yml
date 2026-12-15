@@ -32,7 +32,7 @@ jobs:
           ref: ${{ github.sha }}
           ssh-key: ${{ secrets.FACSIMILAB_BOT_SSHKEY }}
           ssh-known-hosts: ${{ env.SSH_FORGEJO_HOST_PUBKEY }}
-          ssh-strict: true
+          ssh-strict: false
 
       - name: Setup | Force correct release branch on workflow SHA
         run: |
