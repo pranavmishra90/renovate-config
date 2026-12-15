@@ -41,7 +41,7 @@ module.exports = {
     "enabled": true
   },
 
-  "rebaseWhen": "conflicted",
+  "rebaseWhen": "behind-base-branch",
   "dockerfile": {
     "semanticCommitType": "build"
   },
