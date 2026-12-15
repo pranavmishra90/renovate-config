@@ -27,9 +27,8 @@ jobs:
       - name: Setup | Checkout Repository at workflow sha
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
-          fetch-tags: true
-          submodules: false
+          repository: ${{ matrix.forkedrepo }}
+          fetch-depth: 1
           ref: ${{ github.sha }}
           ssh-key: ${{ secrets.FACSIMILAB_BOT_SSHKEY }}
           ssh-known-hosts: ${{ env.SSH_FORGEJO_HOST_PUBKEY }}
