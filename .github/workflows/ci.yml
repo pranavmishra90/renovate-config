@@ -21,7 +21,7 @@ concurrency:
 jobs:
 
   validate-configuration:
-    uses: ./.forgejo/workflows/validate.yml
+    uses: ./.github/workflows/validate.yml
 
   test-api:
     runs-on: ubuntu-latest
