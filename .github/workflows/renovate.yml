@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: renovate
+  group: renovate-${{ github.repository_owner }}
   cancel-in-progress: true
 
 jobs:
@@ -22,33 +22,47 @@ jobs:
     runs-on: ubuntu-latest
     container: ghcr.io/renovatebot/renovate:45.32.4@sha256:0b350dc8bb728f27359c99cc414e8b44e3b99283afbd707596a3c4b011fd6722
     env:
-      RENOVATE_CACHE_DIR: /tmp/actcache/renovate-cache
+      RENOVATE_CACHE_DIR: ~/.cache/renovate
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Git Configuration
         run: |
-          echo "Configuring Git user and signing settings..."
-          echo $(whoami)
-          echo "Git config:"
-          cat  .git/config
+          if $VERBOSE_DEBUG; then
+            echo "Current status of the repository:"
+            echo "User: $(whoami)"
+            echo "PWD: $(pwd)"
+            echo "Git config before making changes:"
+            cat  .git/config || echo "No .git/config found."
+          fi
 
           echo "Configuring Git user and signing settings..."
-
-          git config user.email "renovate-bot@noreply.mishracloud.com"
-          git config user.name "Renovate [Bot]"
-          git config user.signingkey "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJQjCO1xIXvE7i/QN5qcpvgRtPLZ+09IvKAsDHkDaKj0 renovate-bot@noreply.mishracloud.com"
+          set -x
+          git config user.email "$GIT_COMMITTER_EMAIL"
+          git config user.name "$GIT_COMMITTER_NAME"
+          git config user.signingkey "$GIT_COMMITTER_SSH_PUBKEY"
           git config commit.gpgsign true
           git config gpg.program /bin/gpg
           git config gpg.format ssh
           git config tag.gpgsign true
           git config merge.verifySignatures false
+          set +x
+
+          if $VERBOSE_DEBUG; then
+            echo "Git config after making changes:"
+            cat "$GITHUB_WORKSPACE/.git/config" || echo "No $GITHUB_WORKSPACE/.git/config found after configuration."
+          fi
+        env:
+          GIT_COMMITTER_NAME: "Renovate [Bot]"
+          GIT_COMMITTER_EMAIL: "renovate-bot@noreply.mishracloud.com"
+          GIT_COMMITTER_SSH_PUBKEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJQjCO1xIXvE7i/QN5qcpvgRtPLZ+09IvKAsDHkDaKj0 renovate-bot"
+          VERBOSE_DEBUG: ${{ env.VERBOSE_DEBUG }}
 
       - name: Restore Renovate cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: /tmp/actcache/renovate-cache
+          path: ~/.cache/renovate
           key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
           restore-keys: |
             renovate-${{ github.repository_owner }}-
@@ -60,7 +74,7 @@ jobs:
           RENOVATE_ENDPOINT: "https://git.mishracloud.com/api/v1"
           RENOVATE_CONFIG_FILE: "./config.js"
           LOG_LEVEL: "info"
-          RENOVATE_CACHE_DIR: /tmp/actcache/renovate-cache
+          RENOVATE_CACHE_DIR: ~/.cache/renovate
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
           RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
@@ -71,5 +85,5 @@ jobs:
         if: always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: /tmp/actcache/renovate-cache
+          path: ~/.cache/renovate
           key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
