@@ -17,10 +17,13 @@ env:
   VERBOSE_DEBUG: true
 
 jobs:
+  ci:
+    name: Continuous Integration
+    uses: ./.github/workflows/ci.yml
 
   sync-forks:
     name: Remote - ${{ matrix.target.repo }}
-
+    needs: ci
     strategy:
       fail-fast: false
       matrix:
