@@ -16,6 +16,10 @@ concurrency:
   group: renovate-${{ github.repository_owner }}
   cancel-in-progress: true
 
+env:
+  VERBOSE_DEBUG: ${{ vars.VERBOSE_DEBUG || 'false' }}
+  RENOVATE_CACHE_DIR: /tmp/renovate-cache
+
 jobs:
   validate-configuration:
     name: Validate Renovate Configuration
@@ -24,18 +28,19 @@ jobs:
   renovate:
     if: github.server_url != 'https://github.com'
     needs: validate-configuration
+
     name: Renovate - ${{ github.repository_owner }}
+
     runs-on: ubuntu-latest
     container: ghcr.io/renovatebot/renovate:45.32.4@sha256:0b350dc8bb728f27359c99cc414e8b44e3b99283afbd707596a3c4b011fd6722
-    env:
-      RENOVATE_CACHE_DIR: ~/.cache/renovate
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Git Configuration
         run: |
-          if $VERBOSE_DEBUG; then
+          if [ "$VERBOSE_DEBUG" = "true" ]; then
             echo "Current status of the repository:"
             echo "User: $(whoami)"
             echo "PWD: $(pwd)"
@@ -55,7 +60,7 @@ jobs:
           git config merge.verifySignatures false
           set +x
 
-          if $VERBOSE_DEBUG; then
+          if [ "$VERBOSE_DEBUG" = "true" ]; then
             echo "Git config after making changes:"
             cat "$GITHUB_WORKSPACE/.git/config" || echo "No $GITHUB_WORKSPACE/.git/config found after configuration."
           fi
@@ -63,12 +68,11 @@ jobs:
           GIT_COMMITTER_NAME: "Renovate [Bot]"
           GIT_COMMITTER_EMAIL: "renovate-bot@noreply.mishracloud.com"
           GIT_COMMITTER_SSH_PUBKEY: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJQjCO1xIXvE7i/QN5qcpvgRtPLZ+09IvKAsDHkDaKj0 renovate-bot"
-          VERBOSE_DEBUG: ${{ env.VERBOSE_DEBUG }}
 
       - name: Restore Renovate cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: ~/.cache/renovate
+          path: /tmp/renovate-cache
           key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
           restore-keys: |
             renovate-${{ github.repository_owner }}-
@@ -80,7 +84,6 @@ jobs:
           RENOVATE_ENDPOINT: "https://git.mishracloud.com/api/v1"
           RENOVATE_CONFIG_FILE: "./config.js"
           LOG_LEVEL: "info"
-          RENOVATE_CACHE_DIR: ~/.cache/renovate
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN_READ_ONLY }}
           RENOVATE_AUTODISCOVER_NAMESPACES: ${{ github.repository_owner}}
@@ -91,5 +94,13 @@ jobs:
         if: always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: ~/.cache/renovate
-          key: renovate-${{ github.repository_owner }}-${{ github.run_id }}
+          path: /tmp/renovate-cache
+          key: renovate-${{ github.repository_owner }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Inspect cache
+        if: always()
+        run: |
+          echo "cache dir contents:"
+          du -sh /tmp/renovate-cache 2>/dev/null || echo "missing"
+          echo "cache dir contents (first 50 items):"
+          find /tmp/renovate-cache -maxdepth 2 | head -50 || true
