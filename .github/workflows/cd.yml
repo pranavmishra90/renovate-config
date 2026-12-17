@@ -46,7 +46,7 @@ jobs:
           ssh-private-key: ${{ secrets.FACSIMILAB_BOT_SSHKEY }}
 
       - name: Setup | SSH Config with Known Hosts
-        uses: pranavmishra90/setup-forgejo-ssh@main
+        uses: pranavmishra90/setup-forgejo-ssh@5e1607b799a236cb059ec674ed15a6383842b7a5 # main
         with:
           ssh-host: ${{ vars.SSH_FORGEJO_DOMAIN }}
           known-hosts-b64: ${{ vars.SSH_FORGEJO_KNOWN_HOSTS_B64 }}
