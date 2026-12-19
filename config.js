@@ -70,11 +70,9 @@ module.exports = {
       "description": "Automerge Docker digest updates",
       "groupSlug": "all-docker-digest",
       "matchDatasources": ["docker"],
-      "matchPackageNames": [
-        "*"
-      ],
       "matchUpdateTypes": ["digest"],
-      "automerge": true
+      "automerge": true,
+      "platformAutomerge": true
     },
 
     // 3. Major updates: separate PR group, manual merge
