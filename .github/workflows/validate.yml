@@ -12,10 +12,28 @@ jobs:
 
   validate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:45.49.1@sha256:b7a5489eed2c3db651fbbd34d01595831e48e81226e1d58c8882d26d67fd0f8c
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Setup Node
+        run: |
+          # Download and install nvm:
+          curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+          # in lieu of restarting the shell
+          \. "$HOME/.nvm/nvm.sh"
+          # Download and install Node.js:
+          nvm install 26
+          # Verify the Node.js version:
+          node -v
+          # Verify npm version:
+          npm -v
+
+      - name: Test npx
+        run: |
+          NPX_PATH=$(find ~/.nvm -iwholename "*bin/npx" | awk '{ print length, $0 }' | sort -n | head -1 | cut -d' ' -f2-)
+          echo $NPX_PATH
+          ${NPX_PATH} --version
+
       - name: Validate Renovate Configuration
-        run: renovate-config-validator --strict
+        run: bash ci/npx-validate.sh
