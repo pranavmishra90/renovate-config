@@ -33,7 +33,7 @@ jobs:
     name: Renovate - ${{ github.repository_owner }}
 
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:45.49.1@sha256:b7a5489eed2c3db651fbbd34d01595831e48e81226e1d58c8882d26d67fd0f8c
+    container: ghcr.io/renovatebot/renovate:45.51.2@sha256:a203d6f9232bdc1a6cc3a5294f23ee05e8b4a69b3cad8133b3d7974a18f1fa5f
 
     steps:
       - name: Checkout repository
