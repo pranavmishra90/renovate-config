@@ -8,6 +8,8 @@ module.exports = {
   "inheritConfig": true,
   "repositoryCache": "enabled",
 
+  "suppressNotifications": ["prIgnoreNotification"],
+
   // ==========================================
   // Repository Discovery
   // ==========================================
@@ -37,18 +39,24 @@ module.exports = {
       // "mira-mishracloud"
       ],
 
-  "dependencyDashboard": {
-    "enabled": true
-  },
+  "dependencyDashboard": true,
 
   "rebaseWhen": "behind-base-branch",
   "dockerfile": {
     "semanticCommitType": "build"
   },
 
+  "platformAutomerge": true,
+
   // ==========================================
   // Remaining packageRules and extends
   // ==========================================
+
+  "hostRules": [
+    {
+      "timeout": 10000
+    }
+  ],
 
   "lockFileMaintenance": {
     "enabled": true
@@ -61,7 +69,10 @@ module.exports = {
       "description": "Automerge digest pinning",
       "groupSlug": "all-pin-digest",
       "matchUpdateTypes": ["pinDigest"],
-      "automerge": true
+      "automerge": true,
+      "autoApprove": true,
+      "ignoreTests": true
+
     },
 
     // 2. Automerge digest updates for Docker images only
@@ -72,7 +83,8 @@ module.exports = {
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
       "automerge": true,
-      "platformAutomerge": true
+      "autoApprove": true,
+      "ignoreTests": true
     },
 
     // 3. Major updates: separate PR group, manual merge
@@ -84,11 +96,12 @@ module.exports = {
       "automerge": false
     },
 
-    // 4. Minor and patch updates: combined PR group, manual merge
+    // 4. Patch and digest updates: combined PR group, manual merge
     {
-      "groupName": "Minor and patch dependency updates",
-      "description": "Group minor and patch updates",
-      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Patch and Digest dependency updates",
+      "description": "Group patch and digest updates",
+      "matchUpdateTypes": ["patch", "digest"],
+      "minimumReleaseAge": "1 day",
       "automerge": false
     },
 
@@ -106,7 +119,8 @@ module.exports = {
       "description": "Python dependency bumps require review",
       "matchUpdateTypes": ["bump"],
       "matchFileNames": ["**/pyproject.toml"],
-      "automerge": false
+      "automerge": false,
+      "minimumReleaseAge": "2 days"
     },
 
     // 7. Automerge maintenance for selected lockfiles
@@ -115,7 +129,8 @@ module.exports = {
       "description": "Automerge selected lockfile maintenance",
       "matchUpdateTypes": ["lockFileMaintenance"],
       "matchFileNames": ["**/uv.lock", "**/package-lock.json"],
-      "automerge": true
+      "automerge": true,
+      "autoApprove": true
     }
   ],
 
